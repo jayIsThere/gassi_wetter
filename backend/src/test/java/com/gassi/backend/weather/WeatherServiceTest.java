@@ -6,6 +6,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.List;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
 
@@ -13,18 +15,21 @@ import static org.mockito.Mockito.when;
 class WeatherServiceTest {
 
     @Mock
-    private OpenMeteoClient openMeteoClient;
+    private OpenWeatherClient openWeatherClient;
 
     @InjectMocks
     private WeatherService weatherService;
 
     @Test
     void returnsGoodWhenWeatherIsMild() {
-        // OpenMeteoResponse.Current 레코드의 필드 순서에 맞게 인자 배치 확인 필요
-        var mockResponse = new OpenMeteoResponse(
-                new OpenMeteoResponse.Current(15.0, 0.0, 10.0, 0)
+        var mockResponse = new OpenWeatherResponse(
+                new OpenWeatherResponse.Main(15.0),
+                new OpenWeatherResponse.Wind(2.8), // 약 10.1 km/h
+                null,
+                null,
+                List.of(new OpenWeatherResponse.WeatherCondition(800))
         );
-        when(openMeteoClient.fetchCurrentWeather(51.656, 7.090)).thenReturn(mockResponse);
+        when(openWeatherClient.fetchCurrentWeather(51.656, 7.090)).thenReturn(mockResponse);
 
         WalkWeatherResponse result = weatherService.getCurrentWalkWeather(51.656, 7.090);
 
@@ -33,10 +38,14 @@ class WeatherServiceTest {
 
     @Test
     void returnsCautionWhenWindIsStrong() {
-        var mockResponse = new OpenMeteoResponse(
-                new OpenMeteoResponse.Current(15.0, 0.0, 25.0, 1)
+        var mockResponse = new OpenWeatherResponse(
+                new OpenWeatherResponse.Main(15.0),
+                new OpenWeatherResponse.Wind(7.0), // 약 25.2 km/h
+                null,
+                null,
+                List.of(new OpenWeatherResponse.WeatherCondition(801))
         );
-        when(openMeteoClient.fetchCurrentWeather(51.656, 7.090)).thenReturn(mockResponse);
+        when(openWeatherClient.fetchCurrentWeather(51.656, 7.090)).thenReturn(mockResponse);
 
         WalkWeatherResponse result = weatherService.getCurrentWalkWeather(51.656, 7.090);
 
@@ -45,10 +54,14 @@ class WeatherServiceTest {
 
     @Test
     void returnsAvoidWhenHeavyRain() {
-        var mockResponse = new OpenMeteoResponse(
-                new OpenMeteoResponse.Current(15.0, 3.5, 10.0, 65)
+        var mockResponse = new OpenWeatherResponse(
+                new OpenWeatherResponse.Main(15.0),
+                new OpenWeatherResponse.Wind(3.0),
+                new OpenWeatherResponse.Precipitation(3.5),
+                null,
+                List.of(new OpenWeatherResponse.WeatherCondition(502))
         );
-        when(openMeteoClient.fetchCurrentWeather(51.656, 7.090)).thenReturn(mockResponse);
+        when(openWeatherClient.fetchCurrentWeather(51.656, 7.090)).thenReturn(mockResponse);
 
         WalkWeatherResponse result = weatherService.getCurrentWalkWeather(51.656, 7.090);
 
