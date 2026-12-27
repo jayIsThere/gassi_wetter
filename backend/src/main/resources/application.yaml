@@ -1,0 +1,16 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/gassiwetter
+    username: gassi
+    password: localpassword
+  application:
+    name: backend
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+    show-sql: true
+
