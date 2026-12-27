@@ -13,9 +13,9 @@ public class WalkLogService {
     }
 
     public WalkLogResponse createWalkLog(WalkLogCreateRequest request) {
-      WalkLog walkLog = new WalkLog(LocalDateTime.now(), request.durationMinutes(), request.weatherStatus(), request.memo());
+      WalkLog walkLog = new WalkLog(LocalDateTime.now(), request.durationMinutes(), request.weatherStatus(), request.memo(), request.walker());
       WalkLog saved = walkLogRepository.save(walkLog);
-      return new WalkLogResponse(saved.getId(), saved.getWalkedAt(), saved.getDurationMinutes(), saved.getWeatherStatus(), saved.getMemo());
+      return new WalkLogResponse(saved.getId(), saved.getWalkedAt(), saved.getDurationMinutes(), saved.getWeatherStatus(), saved.getMemo(), saved.getWalker());
     }
 
     public List<WalkLogResponse> getAllWalkLogs() {
@@ -25,7 +25,8 @@ public class WalkLogService {
                 log.getWalkedAt(),
                 log.getDurationMinutes(),
                 log.getWeatherStatus(),
-                log.getMemo()
+                log.getMemo(),
+                log.getWalker()
         )).toList();
     }
 

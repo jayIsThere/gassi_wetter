@@ -8,6 +8,7 @@ import {
 import type { WalkLogResponse, WalkStatus, WalkWeatherResponse } from './types';
 import './App.css';
 
+const WALKER_OPTIONS = ['Jaehan', 'Philip', 'Beide'] as const;
 const REFRESH_INTERVAL_MS = 10 * 60 * 1000; // 10분마다 자동 갱신
 
 const STATUS_LABEL: Record<WalkStatus, string> = {
@@ -39,6 +40,7 @@ function formatTime(date: Date): string {
 }
 
 function App() {
+    const [walker, setWalker] = useState<string>('Jaehan');
     const [weather, setWeather] = useState<WalkWeatherResponse | null>(null);
     const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
     const [loading, setLoading] = useState(true);
@@ -95,6 +97,7 @@ function App() {
             const created = await createWalkLog({
                 durationMinutes,
                 weatherStatus: weather.status,
+                walker,
                 memo: memo.trim(),
             });
             setWalks((prev) => [created, ...prev]);
@@ -193,6 +196,22 @@ function App() {
                         </div>
                     </div>
 
+                    <div className="readonly-field">
+                        <span>Wer war unterwegs?</span>
+                        <div className="walker-group">
+                            {WALKER_OPTIONS.map((name) => (
+                                <button
+                                    key={name}
+                                    type="button"
+                                    className={`walker-btn ${walker === name ? 'active' : ''}`}
+                                    onClick={() => setWalker(name)}
+                                >
+                                    {name}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+
                     <label>
                         <span>Notiz</span>
                         <input
@@ -225,6 +244,7 @@ function App() {
                       {STATUS_SHORT[walk.weatherStatus]}
                     </span>
                                         <strong>{walk.durationMinutes} Min.</strong>
+                                        <span className="walk-walker">{walk.walker}</span>
                                         <span className="walk-date">{formatWalkedAt(walk.walkedAt)}</span>
                                     </div>
                                     {walk.memo && <p className="walk-memo">{walk.memo}</p>}

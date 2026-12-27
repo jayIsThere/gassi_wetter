@@ -22,13 +22,15 @@ class WalkLogRepositoryTest {
                 LocalDateTime.of(2026, 12, 27, 9, 0),
                 20,
                 WalkStatus.GOOD,
-                "Morgenrunde"
+                "Morgenrunde",
+                "Philip"
         );
         WalkLog eveningWalk = new WalkLog(
                 LocalDateTime.of(2026, 12, 27, 18, 30),
                 35,
                 WalkStatus.CAUTION,
-                "Abendrunde"
+                "Abendrunde",
+                "Philip"
         );
 
         walkLogRepository.save(morningWalk);
@@ -47,7 +49,8 @@ class WalkLogRepositoryTest {
                 LocalDateTime.of(2026, 12, 27, 14, 0),
                 30,
                 WalkStatus.GOOD,
-                "Nachmittagsrunde"
+                "Nachmittagsrunde",
+                "Philip"
         ));
 
         walkLogRepository.deleteById(saved.getId());

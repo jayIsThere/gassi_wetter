@@ -13,11 +13,13 @@ export interface WalkLogResponse {
     walkedAt: string;
     durationMinutes: number;
     weatherStatus: WalkStatus;
+    walker: string;
     memo: string;
 }
 
 export interface WalkLogCreateRequest {
     durationMinutes: number;
     weatherStatus: WalkStatus;
+    walker: string;
     memo: string;
 }

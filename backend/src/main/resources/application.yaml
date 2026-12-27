@@ -1,11 +1,11 @@
 server:
-  port: 8081
+  port: ${PORT:8081}
 
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5433/gassiwetter
-    username: gassi
-    password: localpassword
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/gassiwetter}
+    username: ${DB_USERNAME:gassi}
+    password: ${DB_PASSWORD:luna}
   application:
     name: backend
   jpa:

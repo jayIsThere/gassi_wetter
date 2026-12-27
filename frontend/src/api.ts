@@ -4,7 +4,9 @@ import type {
     WalkWeatherResponse,
 } from './types';
 
-const API_BASE_URL = 'http://localhost:8081/api';
+const API_BASE_URL = import.meta.env.DEV
+    ? 'http://localhost:8081/api'
+    : '/api';
 
 export async function fetchCurrentWeather(): Promise<WalkWeatherResponse> {
     const response = await fetch(`${API_BASE_URL}/weather/current`);

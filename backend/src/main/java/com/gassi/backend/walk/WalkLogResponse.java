@@ -9,6 +9,7 @@ public record WalkLogResponse(
         LocalDateTime walkedAt,
         int durationMinutes,
         WalkStatus weatherStatus,
-        String memo
+        String memo,
+        String walker
 ) {
 }

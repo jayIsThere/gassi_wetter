@@ -8,11 +8,12 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "walk_logs")
 public class WalkLog {
-    public WalkLog(LocalDateTime walkedAt, int durationMinutes, WalkStatus weatherStatus, String memo) {
+    public WalkLog(LocalDateTime walkedAt, int durationMinutes, WalkStatus weatherStatus, String memo, String walker) {
         this.walkedAt = walkedAt;
         this.durationMinutes = durationMinutes;
         this.weatherStatus = weatherStatus;
         this.memo = memo;
+        this.walker = walker;
     }
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -28,6 +29,8 @@ public class WalkLog {
     WalkStatus weatherStatus;
 
     String memo;
+
+    String walker;
 
     protected WalkLog() {}
 
@@ -49,5 +52,9 @@ public class WalkLog {
 
     public String getMemo() {
         return memo;
+    }
+
+    public String getWalker() {
+        return walker;
     }
 }
